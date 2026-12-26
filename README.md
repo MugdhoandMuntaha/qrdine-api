@@ -3,6 +3,7 @@
 Multi-tenant Next.js API Gateway & PostgreSQL service for the QR Dine platform.
 
 ## Features
+- Unified **Supabase Auth** bridge (email/password signup & login, magic link, confirmation resend, callback exchange) linked to `public.users.supabase_user_id`
 - Multi-tenant RLS isolation (`qrdine_app` role) with automatic SQL migration runner (`./supabase/migrations`)
 - Authentication, RBAC, 2FA TOTP, sessions, password reset & email verification
 - Real-time SSE streams for live orders (`/api/realtime/order`), kitchen KDS (`/api/realtime/kds`), and staff/waiters (`/api/realtime/staff`)
@@ -25,4 +26,5 @@ Runs on **http://localhost:3000**.
 - `DATABASE_SSL_REJECT_UNAUTHORIZED` — `false` if required for local pooler TLS
 - `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` — Supabase publishable/anon key
-- `SESSION_SECRET` / `QR_SIGNING_SECRET` — signing secrets for production
+- `ALLOWED_APP_HOSTS` — Comma-separated hostnames of all deployed frontend apps
+- `SUPER_ADMIN_SIGNUP_CODE` — Optional invite code enabling instant Super Admin signup
